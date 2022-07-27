@@ -4,7 +4,7 @@ public class trial{
    
     public static void main(String[] args){
         String input;
-        System.out.println("enter a quesrion");
+        System.out.println("write something");
 
         Scanner scanner = new Scanner(System.in);
         input= scanner.next();
