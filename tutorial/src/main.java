@@ -1,6 +1,11 @@
 public class main {
-    public static void main(String[] args)  {
-      System.out.println("hello world");
+    public static void Main(String[] args)  {
+     int age = 30;
+        System.out.println(age);
     }
 
+   
+
+
+    
 }
