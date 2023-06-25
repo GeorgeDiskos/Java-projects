@@ -1,7 +1,6 @@
 package tutorial;
 
 import java.util.Scanner;
-
 public class Cars {
 	
 	private String name;

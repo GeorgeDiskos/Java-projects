@@ -1,9 +1,0 @@
-/**
- * 
- */
-/**
- * @author giorg
- *
- */
-module tutorial {
-}
