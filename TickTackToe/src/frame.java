@@ -53,6 +53,8 @@ public class frame  extends JFrame{
             panel.add(textField);
             frame.add(panel,BorderLayout.NORTH);
             frame.add(buttonsPanel);
+
+            firstTurn();
             
 
             for(int i = 0 ; i < 9; i++){
@@ -76,7 +78,9 @@ public class frame  extends JFrame{
     }
 
     public void firstTurn() {
-		
+		if(random.nextInt(2) == 0){
+            player1turn = true;
+        }
 	}
 	
 	public void check() {
