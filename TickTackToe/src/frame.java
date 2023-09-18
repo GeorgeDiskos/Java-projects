@@ -24,6 +24,7 @@ public class frame  extends JFrame{
         JLabel textField = new JLabel();
         JButton[] buttons = new JButton[9];
         boolean player1turn;
+        JButton restart = new JButton("Restar");
 
         frame(){
 
@@ -40,13 +41,14 @@ public class frame  extends JFrame{
             textField.setHorizontalAlignment(JLabel.CENTER);
             textField.setText("Tic-Tac-Toe");
             textField.setOpaque(true);
-
+            panel.add(restart);
+           
 
             buttonsPanel.setLayout(new GridLayout(3,3));
             buttonsPanel.setBackground(new Color(150,150,150));
 
             ButtonListener bl = new ButtonListener();
-
+            restart.addActionListener(bl);
 
             panel.setLayout(new BorderLayout());
             panel.setBounds(0,0,800,100);
@@ -54,7 +56,7 @@ public class frame  extends JFrame{
             frame.add(panel,BorderLayout.NORTH);
             frame.add(buttonsPanel);
 
-            firstTurn();
+           firstTurn();
             
 
             for(int i = 0 ; i < 9; i++){
@@ -70,29 +72,223 @@ public class frame  extends JFrame{
             
         }
 
+        private void firstTurn() {
+            try {
+            Thread.sleep(2000);
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
+
+		if(random.nextInt(2) == 0){
+            player1turn = true;
+            textField.setText("X Turn");
+        }else {
+             player1turn = false;
+            textField.setText("O Turn");
+        }
+        }
+
         class ButtonListener implements ActionListener{
         @Override
         public void actionPerformed(ActionEvent e) {
+
+            for(int i = 0; i<9; i++){
+                if(e.getSource()==buttons[i]){
+                    if(player1turn){
+                        if(buttons[i].getText()==""){
+                            buttons[i].setForeground(new Color(255,0,0));
+                            buttons[i].setText("X");
+                            player1turn = false;
+                            textField.setText("O Turn");
+                            check();
+                        }
+                    }else {
+                            if(buttons[i].getText()==""){
+                            buttons[i].setForeground(new Color(0,0,255));
+                            buttons[i].setText("O");
+                            player1turn = true;
+                            textField.setText("X Turn");
+                            check();
+                        }
+                }
+            }
           
+        }if(e.getSource() == restart){
+             for(int i = 0; i<9; i++){
+                buttons[i].setText("");
+                buttons[i].setBackground(Color.white);
+             }
         }
+
     }
 
-    public void firstTurn() {
-		if(random.nextInt(2) == 0){
-            player1turn = true;
-        }
-	}
+   
 	
 	public void check() {
 		
+        //X check
+        if(
+            (buttons[0].getText() == "X")&&
+            (buttons[1].getText() == "X")&&
+            (buttons[2].getText() == "X")
+
+        ){
+            xWins(0,1,2);
+        }
+
+        if(
+            (buttons[3].getText() == "X")&&
+            (buttons[4].getText() == "X")&&
+            (buttons[5].getText() == "X")
+
+        ){
+            xWins(3,4,5);
+        }
+
+         if(
+            (buttons[6].getText() == "X")&&
+            (buttons[7].getText() == "X")&&
+            (buttons[8].getText() == "X")
+
+        ){
+            xWins(6,7,8);
+        }
+
+         if(
+            (buttons[0].getText() == "X")&&
+            (buttons[3].getText() == "X")&&
+            (buttons[6].getText() == "X")
+
+        ){
+            xWins(0,3,6);
+        }
+
+         if(
+            (buttons[1].getText() == "X")&&
+            (buttons[4].getText() == "X")&&
+            (buttons[7].getText() == "X")
+
+        ){
+            xWins(1,4,7);
+        }
+
+        if(
+            (buttons[2].getText() == "X")&&
+            (buttons[5].getText() == "X")&&
+            (buttons[8].getText() == "X")
+
+        ){
+            xWins(2,5,8);
+        }
+
+        if(
+            (buttons[0].getText() == "X")&&
+            (buttons[4].getText() == "X")&&
+            (buttons[8].getText() == "X")
+
+        ){
+            xWins(0,4,8);
+        }
+
+        if(
+            (buttons[6].getText() == "X")&&
+            (buttons[4].getText() == "X")&&
+            (buttons[2].getText() == "X")
+
+        ){
+            xWins(6,4,2);
+        }
+
+        //O check
+         if(
+            (buttons[0].getText() == "O")&&
+            (buttons[1].getText() == "O")&&
+            (buttons[2].getText() == "O")
+
+        ){
+            oWins(0,1,2);
+        }
+
+        if(
+            (buttons[3].getText() == "O")&&
+            (buttons[4].getText() == "O")&&
+            (buttons[5].getText() == "O")
+
+        ){
+            oWins(3,4,5);
+        }
+
+         if(
+            (buttons[6].getText() == "O")&&
+            (buttons[7].getText() == "O")&&
+            (buttons[8].getText() == "O")
+
+        ){
+            oWins(6,7,8);
+        }
+
+         if(
+            (buttons[0].getText() == "O")&&
+            (buttons[3].getText() == "O")&&
+            (buttons[6].getText() == "O")
+
+        ){
+            oWins(0,3,6);
+        }
+
+         if(
+            (buttons[1].getText() == "O")&&
+            (buttons[4].getText() == "O")&&
+            (buttons[7].getText() == "O")
+
+        ){
+            oWins(1,4,7);
+        }
+
+        if(
+            (buttons[2].getText() == "O")&&
+            (buttons[5].getText() == "O")&&
+            (buttons[8].getText() == "O")
+
+        ){
+            oWins(2,5,8);
+        }
+
+        if(
+            (buttons[0].getText() == "O")&&
+            (buttons[4].getText() == "O")&&
+            (buttons[8].getText() == "O")
+
+        ){
+            oWins(0,4,8);
+        }
+
+        if(
+            (buttons[6].getText() == "O")&&
+            (buttons[4].getText() == "O")&&
+            (buttons[2].getText() == "O")
+
+        ){
+            oWins(6,4,2);
+        }
+
 	}
 	
 	public void xWins(int a, int b, int c) {
-		
+		buttons[a].setBackground(Color.GREEN);
+        buttons[b].setBackground(Color.GREEN);
+        buttons[c].setBackground(Color.GREEN);
+
+        textField.setText("X Wins");
 	}
 	
 	public void oWins(int a, int b, int c) {
-		
+		buttons[a].setBackground(Color.GREEN);
+        buttons[b].setBackground(Color.GREEN);
+        buttons[c].setBackground(Color.GREEN);
+
+        textField.setText("O Wins");
 	}
 
+  }
 }
