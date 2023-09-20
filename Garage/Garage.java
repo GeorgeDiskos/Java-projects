@@ -16,7 +16,12 @@ public class Garage {
 
     public void buyFromConstructor(Cars c){
         //πρεπει να το κανω με το amount
+        for(Cars car : garageCars){
+            if(car.getModelName == )
+        }
+
         balance -= c.getPrice();
+
 
     }
 
