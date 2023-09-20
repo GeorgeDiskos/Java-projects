@@ -4,5 +4,66 @@ public class Constructor {
     
     String name;
     ArrayList<Cars> producedCars;
+    int balance;
+   
+   
+    public Constructor(String name, int tbalance) {
+        this.name = name;
+        this.balance = balance;
+        producedCars = new ArrayList<>();
+    }
+
+
+    public String getName() {
+        return name;
+    }
+
+
+    public ArrayList<Cars> getProducedCars() {
+        return producedCars;  
+    }
+
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+
+    public void setProducedCars(ArrayList<Cars> producedCars) {
+        this.producedCars = producedCars;
+    }
+
+     public int getBalance() {
+        return balance;
+    }
+
+
+    public void setBalance(int balance) {
+        this.balance = balance;
+    }
+
+
+    public void addNewCar(Cars c){
+        producedCars.add(c); // πρεπει στον listener να παιρνω τα δεδομενα να κανω ενα καινουριο car object και να καλλω την addNewCar
+        //πχ κουμπι προσθηκη στο garage
+    }
+
+   //στον listener του κουμπιου δημιουργια μοντελου θα φτιαχνω ενα νεο αυτοκινητο και θα το βαζω μεσα στην λιστα με τα μοντελα του κατασκευαστη
+
+    // ο κατασκευαστης πρεπει να μπορει να διαχειριζεατι τον αριθμο των αυτοκινητων καθε μοντελου που εχει
+    public EditAmount(int a, String carFromList){
+
+       for(Cars car: producedCars){
+          if(car.getModelName() == carFromList){
+              car.setAmount(a);
+            }
+        }
+    }
+
+    public void sellCar(){
+        
+    }
+   
+    
 
 }
