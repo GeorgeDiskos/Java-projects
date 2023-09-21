@@ -29,10 +29,10 @@ public class Garage {
 
     }
 
-    public void buyFromThird(Cars c){
+    // public void buyFromThird(Cars c){
 
         
-    }
+    // }
 
 
     
