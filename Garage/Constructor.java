@@ -60,8 +60,13 @@ public class Constructor {
         }
     }
 
-    public void sellCar(){
-        
+    public void sellCar(Cars c){
+        for(Cars car : producedCars){
+            if(c.getModelName == car.getModelName){
+                balance += car.getPrice();
+                car.setAmount(car.getAmount() - 1);
+            }
+        }
     }
    
     

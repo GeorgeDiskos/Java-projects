@@ -14,19 +14,24 @@ public class Garage {
     }
 
 
-    public void buyFromConstructor(Cars c){
+    public void buyFromConstructor(String nameFromList){
         //πρεπει να το κανω με το amount
         for(Cars car : garageCars){
-            if(car.getModelName == )
+            if(car.getModelName == nameFromList){
+                car.setAmount(car.getAmount() + 1);
+                balance -= c.getPrice();
+                car.sellCar(car);
+            }
         }
 
-        balance -= c.getPrice();
+       
 
 
     }
 
     public void buyFromThird(Cars c){
 
+        
     }
 
 
