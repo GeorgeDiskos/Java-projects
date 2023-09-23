@@ -1,10 +1,10 @@
 import java.util.ArrayList;
 
 public class Garage {
-    ArrayList<Cars> garageCars;
+    private ArrayList<Cars> garageCars;
 
-    String name;
-    int balance;
+   private  String name;
+   private  int balance;
     
     
     public Garage(String name, int balance) {

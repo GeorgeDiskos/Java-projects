@@ -2,9 +2,9 @@ import java.util.ArrayList;
 
 public class Constructor {
     
-    String name;
-    ArrayList<Cars> producedCars;
-    int balance;
+   private  String name;
+   private  ArrayList<Cars> producedCars;
+   private  int balance;
    
    
     public Constructor(String name, int tbalance) {

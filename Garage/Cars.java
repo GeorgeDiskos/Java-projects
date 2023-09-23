@@ -1,14 +1,14 @@
 public class Cars {
     
-    String modelName;   
-    int amount;
-    String id;
-    int cubism;
-    int hp;
-    double price;
-    String color;
-    int rimSize;
-    String typeOfDamage;   //θα επιλεγονται συγκεκριμενες βλαβες απο λιστα στο ui
+  private   String modelName;   
+   private int amount;
+   private String id;
+   private int cubism;
+   private int hp;
+   private double price;
+   private String color;
+   private int rimSize;
+   private String typeOfDamage;   //θα επιλεγονται συγκεκριμενες βλαβες απο λιστα στο ui
    
    
    
