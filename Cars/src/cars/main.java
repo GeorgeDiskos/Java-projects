@@ -10,6 +10,10 @@ package cars;
  */
 public class main {
     
-    public void main()
+     public static void main(String[] args) {
+       
+    }
+
+   
     
 }
