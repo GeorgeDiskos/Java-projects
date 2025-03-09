@@ -47,7 +47,10 @@ public class Animal {
 
 	@Override
 	public String toString() {
-		return "Animal [name=" + name + ", Species=" + Species + ", age=" + age + "]";
+		return "Animal:\n"
+				+ "   Name: " + name +"\n"  //\t is tab
+				+ "   Spicies: " + Species +"\n" 
+				+ "   Age: " + age +"\n";       
 	}
 	
 	
