@@ -84,20 +84,22 @@ public class ZooApp {
 		DisplayArea.setBounds(10, 130, 360, 130);
 		panel.add(DisplayArea);
 		
+		// listener for add Button that call addAnimal method
 		addButton.addActionListener(new ActionListener() {
 	        @Override
 	        public void actionPerformed(ActionEvent e) {
 	            addAnimal();
 	        }
 	    });
-		
+		// listener for remove Button that call removeAnimal method
 		removeButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 removeAnimal();
             }
         });
-
+		
+		// listener for display Button that call displayAnimal method
         displayButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -142,6 +144,7 @@ public class ZooApp {
 		DisplayArea.setText("Animal not found");
 	}
 	
+	// shows all animals from the list they are stored
 	private void displayAnimals() {
         StringBuilder animalsList = new StringBuilder();
         for (Animal animal : zooManager.getAnimal()) {
