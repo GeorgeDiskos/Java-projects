@@ -1,7 +1,12 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import javax.imageio.ImageIO;
 
 public class main {
 	public static void main(String[] args) {
@@ -27,6 +32,8 @@ public class main {
 		frame.setLocationRelativeTo(null);
 		frame.setLayout(new BorderLayout(8, 8));
 		frame.getContentPane().setBackground(Theme.BG);
+		// Εικονίδιο παραθύρου (πάνω αριστερά) με fallback αν δεν υπάρχει logo.png
+		frame.setIconImages(loadAppIcons());
 
 		JLabel title = new JLabel("Μάντεψε τον αριθμό 1 έως 100", SwingConstants.CENTER);
 		title.setFont(title.getFont().deriveFont(Font.BOLD, 20f));
@@ -34,7 +41,16 @@ public class main {
 		title.setBackground(Theme.HEADER_BG);
 		title.setForeground(Theme.HEADER_FG);
 		title.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-		frame.add(title, BorderLayout.NORTH);
+
+		// Header panel με logo αριστερά και τίτλο στο κέντρο
+		JPanel headerPanel = new JPanel(new BorderLayout());
+		headerPanel.setBackground(Theme.HEADER_BG);
+		headerPanel.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+		JLabel logoLabel = new JLabel(new ImageIcon(loadHeaderIconImage(24)));
+		logoLabel.setBorder(BorderFactory.createEmptyBorder(8, 4, 8, 8));
+		headerPanel.add(logoLabel, BorderLayout.WEST);
+		headerPanel.add(title, BorderLayout.CENTER);
+		frame.add(headerPanel, BorderLayout.NORTH);
 
 		// Δημιουργία των δύο πάνελ (αριστερά/δεξιά)
 		JPanel leftPanel = buildPlayerPanel("Παίκτης 1");
@@ -86,6 +102,35 @@ public class main {
 	rightInput.addActionListener(e -> { if (gameState.isRightTurn()) rightCheck.doClick(); });
 
 		frame.setVisible(true);
+	}
+
+	// Φόρτωση εικονιδίων παραθύρου από logo.png (αν υπάρχει) αλλιώς fallback
+	private static java.util.List<Image> loadAppIcons() {
+		try {
+			java.net.URL url = main.class.getResource("/logo.png");
+			if (url != null) {
+				Image img = ImageIO.read(url);
+				java.util.List<Image> icons = new java.util.ArrayList<>();
+				int[] sizes = {16, 24, 32, 48, 64, 128, 256};
+				for (int s : sizes) {
+					icons.add(img.getScaledInstance(s, s, Image.SCALE_SMOOTH));
+				}
+				return icons;
+			}
+		} catch (IOException ignore) {}
+		return IconsHelper.buildFallbackIconSet();
+	}
+
+	// Φόρτωση εικόνας για το header (logo) με δεδομένο μέγεθος ή fallback
+	private static Image loadHeaderIconImage(int size) {
+		try {
+			java.net.URL url = main.class.getResource("/logo.png");
+			if (url != null) {
+				Image img = ImageIO.read(url);
+				return img.getScaledInstance(size, size, Image.SCALE_SMOOTH);
+			}
+		} catch (IOException ignore) {}
+		return IconsHelper.drawCircleIcon(size, size);
 	}
 
 	private static JPanel buildPlayerPanel(String playerTitle) {
@@ -308,4 +353,28 @@ class Theme {
 	static final Color WARNING = new Color(234, 179, 8);
 }
 
+// Βοηθητικά για εικονίδια εφαρμογής
+class IconsHelper {
+	static List<Image> buildFallbackIconSet() {
+		List<Image> icons = new ArrayList<>();
+		int[] sizes = {16, 24, 32, 48, 64, 128, 256};
+		for (int s : sizes) {
+			icons.add(drawCircleIcon(s, s));
+		}
+		return icons;
+	}
+
+	static Image drawCircleIcon(int w, int h) {
+		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = img.createGraphics();
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		g.setColor(Theme.ACCENT);
+		g.fillOval(0, 0, w - 1, h - 1);
+		g.setColor(Color.WHITE);
+		int pad = Math.max(2, w / 6);
+		g.fillOval(pad, pad, w - 1 - 2 * pad, h - 1 - 2 * pad);
+		g.dispose();
+		return img;
+	}
+}
 
