@@ -1,0 +1,131 @@
+erDiagram
+  USER ||--o{ USER_ROLE : has
+  ROLE ||--o{ USER_ROLE : assigned_to
+  USER {
+    bigint id PK
+    varchar email UK
+    varchar password_hash
+    varchar first_name
+    varchar last_name
+    varchar phone
+    timestamp created_at
+    timestamp updated_at
+    boolean is_active
+  }
+  ROLE {
+    smallint id PK
+    varchar name UK  // Citizen, Employee, Admin
+  }
+  USER_ROLE {
+    bigint user_id FK
+    smallint role_id FK
+    timestamp assigned_at
+  }
+
+  REQUEST }o--|| USER : created_by
+  REQUEST }o--|| CATEGORY : in
+  REQUEST }o--|| AREA : occurs_in
+  REQUEST ||--o{ REQUEST_PHOTO : has
+  REQUEST ||--o{ REQUEST_STATUS_HISTORY : tracked_by
+  REQUEST ||--o{ REQUEST_COMMENT : discussed_in
+  REQUEST ||--o{ REQUEST_ASSIGNMENT : assigned_to
+  REQUEST ||--o{ REQUEST_RATING : rated_by
+
+  REQUEST {
+    bigint id PK
+    bigint creator_user_id FK
+    bigint category_id FK
+    bigint area_id FK
+    varchar title
+    text description
+    numeric latitude
+    numeric longitude
+    varchar address
+    varchar current_status   // New, InProgress, Completed
+    timestamp created_at
+    timestamp updated_at
+    timestamp resolved_at
+    int priority             // optional
+    jsonb metadata           // optional
+  }
+
+  CATEGORY {
+    bigint id PK
+    varchar name UK          // e.g., Cleanliness, Lighting
+    varchar code UK
+    bigint parent_id FK NULL // subcategories
+    boolean is_active
+  }
+
+  AREA {
+    bigint id PK
+    varchar name
+    varchar code UK
+    geometry geom NULL       // or polygon/linestring
+  }
+
+  REQUEST_PHOTO {
+    bigint id PK
+    bigint request_id FK
+    varchar storage_url
+    varchar mime_type
+    int width
+    int height
+    timestamp uploaded_at
+    bigint uploaded_by_user_id FK
+  }
+
+  REQUEST_STATUS_HISTORY {
+    bigint id PK
+    bigint request_id FK
+    varchar status           // New, InProgress, Completed, Reopened
+    timestamp changed_at
+    bigint changed_by_user_id FK
+    text note
+  }
+
+  REQUEST_COMMENT {
+    bigint id PK
+    bigint request_id FK
+    bigint author_user_id FK
+    text body
+    timestamp created_at
+    boolean is_internal      // visible only to staff
+  }
+
+  REQUEST_ASSIGNMENT {
+    bigint id PK
+    bigint request_id FK
+    bigint assignee_user_id FK // employee
+    bigint department_id FK NULL
+    timestamp assigned_at
+    timestamp accepted_at NULL
+    timestamp completed_at NULL
+    varchar status            // Assigned, Accepted, Returned
+    text note
+  }
+
+  DEPARTMENT ||--o{ REQUEST_ASSIGNMENT : receives
+  DEPARTMENT {
+    bigint id PK
+    varchar name UK
+    varchar code UK
+  }
+
+  REQUEST_RATING {
+    bigint id PK
+    bigint request_id FK
+    bigint rater_user_id FK   // citizen
+    smallint score            // 1-5
+    text feedback
+    timestamp created_at
+    unique(request_id, rater_user_id)
+  }
+
+  OAUTH_ACCOUNT {
+    bigint id PK
+    bigint user_id FK
+    varchar provider          // google
+    varchar provider_user_id
+    unique(provider, provider_user_id)
+  }
