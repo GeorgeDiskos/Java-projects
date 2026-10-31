@@ -1,6 +1,6 @@
 package com.iekdelta.javaclass.cars;
 
-public class car {
+public abstract class car {
 	private String brand;
 	private String model;
 	private int year;
