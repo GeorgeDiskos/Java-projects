@@ -1,10 +1,14 @@
 package com.iekdelta.javaclass.gui;
 
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.StackPane;
@@ -12,63 +16,55 @@ import javafx.stage.Stage;
 
 
 public class demo1 extends Application{
-    private int count = 0;
+    
 
     @Override
     public void start(Stage stage) throws Exception {
-        String str = "MyVar";
-        double var = 3.14;
-
-        Label label3 = new Label(String.valueOf((int)var));
-
-        Label label1 = new Label("Welcome!!!");
-        Label label2 = new Label(str);
-
-        Label label = new Label(String.valueOf(count));
-        //Το label εμφανιζει ΜΟΝΟ STRINGS
-        //=>string: String.valueof(My_var2str)
-        label.setStyle("-fx-font-size: 24px;");
-
-        Button plus = new Button("+");
-        Button minus = new Button("-");
-        Button reset = new Button("Reset Counter");
-
-        plus.setOnAction(e->label.setText(String.valueOf(++count)));
-        minus.setOnAction(e->label.setText(String.valueOf(--count)));
-        reset.setOnAction(e->{
-            count=0;
-            label.setText("0");
-        });
-
-        HBox labels = new HBox (label1);
-        labels.setAlignment(Pos.BASELINE_CENTER);
-
-        HBox minilabels = new HBox (label2,label3);
-        minilabels.setAlignment(Pos.BASELINE_CENTER);
-
-        HBox buttons = new HBox (minus,plus,reset);
-        buttons.setAlignment(Pos.BOTTOM_CENTER);
-
-        /*VBox window = new VBox (labels,minilabels,buttons,label);
-        window.setAlignment(
-Pos.CENTER
-);*/
-
-        VBox window1 = new VBox (labels,minilabels);
-        window1.setAlignment(
-Pos.CENTER
-);
-
-        VBox window = new VBox (window1,buttons,label);
-        window.setAlignment(
-Pos.CENTER
-);
-
-        stage.setScene(new Scene (window,1280,720));
-        stage.setTitle("Counter");
+        GridPane grid = new GridPane();
+        grid.setPadding(new Insets(20));
+        grid.setHgap(10);
+        grid.setVgap(10);
         
-stage.show
-();
+        Label titleLabel = new Label("Title");
+        TextField tfTitle = new TextField();
+        tfTitle.setPromptText("Title");
+        
+        Label subLabel = new Label("Subject");
+        TextField tfSubject = new TextField();
+        tfSubject.setPromptText("Subject");
+        
+        Label description = new Label("Description");
+        TextArea taDescription = new TextArea();
+        taDescription.setPromptText("Give Description");
+        taDescription.setPrefRowCount(5);
+        
+        Button cancel = new Button("Cancel");
+        Button Ok = new Button("Ok");
+        
+        grid.add(titleLabel, 0, 0);
+        grid.add(tfTitle, 1, 0);
+
+        grid.add(subLabel, 0, 1);
+        grid.add(tfSubject, 1, 1);
+
+        grid.add(description, 0, 2);
+
+        
+        grid.add(taDescription, 0, 3, 2, 1);
+
+      
+        HBox buttonBox = new HBox(10, cancel, Ok);
+        buttonBox.setAlignment(Pos.CENTER_RIGHT);
+        grid.add(buttonBox, 1, 4);
+
+       
+        Scene scene = new Scene(grid, 450, 350);
+        stage.setTitle("Φόρμα με GridPane");
+        stage.setScene(scene);
+        stage.show();
+        
+        
+       
     }
 
     public static void main(String[] args) {

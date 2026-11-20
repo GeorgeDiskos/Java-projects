@@ -6,5 +6,5 @@
  *
  */
 module ToDoApp {
-	exports com.iekdelta
+	exports src;
 }

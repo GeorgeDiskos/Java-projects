@@ -1,0 +1,12 @@
+/**
+ * 
+ */
+/**
+ * @author Pavilion
+ *
+ */
+module Counter {
+	exports com.iekdelta.counter;
+	requires javafx.graphics;
+	requires javafx.controls;
+}
