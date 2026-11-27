@@ -35,7 +35,7 @@ public class ToDoApp extends Application {
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
 
-    // Μία εγγραφή του ToDo: ημερομηνία, ώρα, περιεχόμενο
+
     public static class Task {
         private final LocalDate date;
         private final LocalTime time;
@@ -52,12 +52,12 @@ public class ToDoApp extends Application {
         public String getContent() { return content; }
     }
 
-    // Η λίστα που "βλέπει" ο πίνακας - ό,τι αλλάζει εδώ, ενημερώνεται αυτόματα στην οθόνη
+ 
     private final ObservableList<Task> tasks = FXCollections.observableArrayList();
 
     @Override
     public void start(Stage stage) {
-        // ---------- Φόρμα καταχώρισης ----------
+      
         DatePicker datePicker = new DatePicker();
         datePicker.setPromptText("ηη/μμ/εεεε");
 
@@ -68,7 +68,7 @@ public class ToDoApp extends Application {
         contentField.setPromptText("Τι πρέπει να κάνω;");
 
         Button addButton = new Button("Προσθήκη");
-        addButton.setDefaultButton(true); // πατώντας Enter γίνεται προσθήκη
+        addButton.setDefaultButton(true); 
 
         GridPane form = new GridPane();
         form.setHgap(10);
@@ -79,9 +79,9 @@ public class ToDoApp extends Application {
         form.add(addButton, 1, 3);
         GridPane.setHgrow(contentField, Priority.ALWAYS);
 
-        // ---------- Πίνακας εγγραφών ----------
+        
         TableView<Task> table = new TableView<>(tasks);
-        // Επιτρέπουμε επιλογή πολλών γραμμών (Ctrl / Shift + κλικ)
+      
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         table.setPlaceholder(new Label("Δεν υπάρχουν εγγραφές"));
 
@@ -107,11 +107,11 @@ public class ToDoApp extends Application {
         HBox actions = new HBox(10, deleteButton, clearButton);
         actions.setAlignment(Pos.CENTER_RIGHT);
 
-        // ---------- Ενέργειες ----------
+        
         addButton.setOnAction(e -> {
-            // 1) Έλεγχος για κενά πεδία
+           
             List<String> errors = new ArrayList<>();
-            // Ο DatePicker κρατάει την τιμή μόνο αφού "επιβεβαιωθεί" - ελέγχουμε και το κείμενο
+        
             String dateText = datePicker.getEditor().getText().trim();
             String timeText = timeField.getText().trim();
             String content = contentField.getText().trim();
@@ -120,7 +120,7 @@ public class ToDoApp extends Application {
             if (timeText.isEmpty()) errors.add("Η ώρα είναι κενή.");
             if (content.isEmpty()) errors.add("Το περιεχόμενο είναι κενό.");
 
-            // 2) Έλεγχος μορφής (μόνο για όσα δεν είναι κενά)
+          
             LocalDate date = null;
             LocalTime time = null;
             if (!dateText.isEmpty()) {
@@ -144,13 +144,13 @@ public class ToDoApp extends Application {
             }
 
             tasks.add(new Task(date, time, content));
-            // Ταξινόμηση κατά ημερομηνία και ώρα
+         
             tasks.sort((a, b) -> {
                 int cmp = a.getDate().compareTo(b.getDate());
                 return cmp != 0 ? cmp : a.getTime().compareTo(b.getTime());
             });
 
-            // Καθαρισμός φόρμας για την επόμενη εγγραφή
+            
             datePicker.setValue(null);
             datePicker.getEditor().clear();
             timeField.clear();
@@ -159,7 +159,7 @@ public class ToDoApp extends Application {
         });
 
         deleteButton.setOnAction(e -> {
-            // Αντιγράφουμε τις επιλεγμένες σε νέα λίστα, γιατί η επιλογή αλλάζει όσο διαγράφουμε
+           
             List<Task> selected = new ArrayList<>(table.getSelectionModel().getSelectedItems());
             if (selected.isEmpty()) {
                 showAlert(AlertType.WARNING, "Καμία επιλογή", "Επιλέξτε μία ή περισσότερες εγγραφές για διαγραφή.");
@@ -177,7 +177,7 @@ public class ToDoApp extends Application {
             }
         });
 
-        // ---------- Παράθυρο ----------
+     
         VBox root = new VBox(15, form, table, actions);
         root.setPadding(new Insets(15));
 

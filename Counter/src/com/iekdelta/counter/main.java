@@ -13,24 +13,24 @@ import javafx.stage.Stage;
 
 public class main extends Application {
 
-    // Κρατάμε την τρέχουσα τιμή του μετρητή
+    
     private int count = 0;
 
     @Override
     public void start(Stage primaryStage) {
-        // 1. Ετικέτες (Labels)
+        
         Label label1 = new Label("Counter ανά 5");
         label1.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
         Label label = new Label(String.valueOf(count));
         label.setStyle("-fx-font-size: 42px; -fx-font-weight: bold;");
 
-        // 2. Κουμπιά (Buttons)
+        
         Button minus = new Button("-5");
         Button plus = new Button("+5");
         Button reset = new Button("Reset");
 
-        // 3. Λειτουργικότητα κουμπιών (Events)
+       
         plus.setOnAction(e -> {
             count += 5;
             label.setText(String.valueOf(count));
@@ -46,7 +46,7 @@ public class main extends Application {
             label.setText(String.valueOf(count));
         });
 
-        // 4. Διάταξη με HBox και BorderPane
+      
         HBox Welcome = new HBox(label1);
         Welcome.setAlignment(Pos.CENTER);
         Welcome.setPadding(new Insets(15));
@@ -63,7 +63,7 @@ public class main extends Application {
         window.setCenter(Counter);
         window.setBottom(Buttons);
 
-        // 5. Σκηνή και παράθυρο
+    
         Scene scene = new Scene(window, 400, 250);
         primaryStage.setTitle("JavaFX Counter (-5 / +5)");
         primaryStage.setScene(scene);
